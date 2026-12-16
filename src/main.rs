@@ -74,6 +74,13 @@ fn main() {
     let read = buf(frame, ram);
     let audit = args.iter().any(|a| a == "--audit");
     let trace = if audit { Some(buf(N * 32, ram)) } else { None };
+    // Observe an existing agent without feeding any data back to the solver.
+    // With a point, read the full array just once, then 32 bytes per captured step.
+    let pick_x = opt("--pick-x", u32::MAX);
+    let pick_y = opt("--pick-y", u32::MAX);
+    let mut picked = opt("--track-id", u32::MAX);
+    let tracking = picked < N || (pick_x < NX && pick_y < NY);
+    let probe = tracking.then(|| buf(if picked < N { 32 } else { N * 32 }, ram));
     let shader = dev.create_shader_module(ShaderModuleDescriptor {
         label: Some("Retina"),
         source: ShaderSource::Wgsl(include_str!("colony.wgsl").into()),
@@ -240,7 +247,52 @@ fn main() {
         if checkpoint {
             enc.copy_buffer_to_buffer(&agents, 0, trace.as_ref().unwrap(), 0, (N * 32) as u64);
         }
+        let observe = capture && tracking;
+        let (offset, length) = if picked < N {
+            (picked as u64 * 32, 32u64)
+        } else {
+            (0, N as u64 * 32)
+        };
+        if observe {
+            enc.copy_buffer_to_buffer(&agents, offset, probe.as_ref().unwrap(), 0, length);
+        }
         q.submit([enc.finish()]);
+        if observe {
+            let buf = probe.as_ref().unwrap();
+            let slice = buf.slice(..length);
+            slice.map_async(MapMode::Read, |v| v.unwrap());
+            dev.poll(PollType::wait_indefinitely()).unwrap();
+            {
+                let data = slice.get_mapped_range().unwrap();
+                let fetch = |pos: usize| f32::from_le_bytes(data[pos..pos + 4].try_into().unwrap());
+                if picked >= N {
+                    let mut best = f32::INFINITY;
+                    for id in 0..N {
+                        if ((id >> 12) & 255) < 65 {
+                            continue;
+                        }
+                        let i = id as usize * 32;
+                        let d = (fetch(i) - pick_x as f32).powi(2)
+                            + (fetch(i + 4) - pick_y as f32).powi(2);
+                        if d < best {
+                            picked = id;
+                            best = d;
+                        }
+                    }
+                }
+                let begin = if length == 32 {
+                    0
+                } else {
+                    picked as usize * 32
+                };
+                let v: [f32; 8] = std::array::from_fn(|i| fetch(begin + 4 * i));
+                eprintln!(
+                    "cell,{index},{picked},{},{},{},{},{},{},{},{}",
+                    v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]
+                );
+            }
+            buf.unmap();
+        }
         if checkpoint {
             let buf = trace.as_ref().unwrap();
             buf.slice(..).map_async(MapMode::Read, |v| v.unwrap());

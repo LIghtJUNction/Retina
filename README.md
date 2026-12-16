@@ -96,6 +96,30 @@ cargo run --release --locked -- --width 960 --start 1140 --end 1141 --study 2 \
   | ffmpeg -v error -f rawvideo -pix_fmt rgba -s 960x540 -i - -frames:v 1 control.png
 ```
 
+## 重剪带解说字幕的开源版
+
+[项目二维码（SVG）](film/project-qr.svg) 指向本仓库。扫描后可从文档顶部进入在线模拟。剪辑表在 [film/open.json](film/open.json)。
+
+在上面激活的虚拟环境里安装依赖，准备中文字体 Noto Serif CJK SC Bold 和 Noto Sans CJK SC Bold。可用环境变量 `RETINA_SERIF`、`RETINA_SANS` 指向相应的 TTC 文件。片头数字、等宽字和网址分别使用 Bodoni Moda Bold、DM Mono Regular、DejaVu Sans Bold，可用 `RETINA_LATIN`、`RETINA_MONO`、`RETINA_URL` 传入字体路径。缺少前两种西文字体时会尝试 DejaVu。
+
+```bash
+python3 -m pip install -r film/requirements.txt
+bash render.sh
+bash film/cut.sh output/Retina.mp4 Retina-Open.mp4
+```
+
+如果已生成过无字幕版，可直接在最后一行传入 1080p、30 fps、带声音的原片路径。多次渲染时请以 `render.sh` 输出的新目录为准。剪辑器使用光流给录制的两个半速片段补帧，放大镜按个体位置跟拍。三条指示线由速度、感受器参数和短期记忆的变化重建，表示下一步的探测方向和距离。
+
+随附 [轨迹数据](film/track.csv) 来自本片第 75 至 185 帧，跟踪编号为 565246 的个体。列依次为记录类型、帧号、编号、位置 x 和 y、速度 x 和 y、能量、短期记忆、转向、感受器参数。要在自己的机器上取样，可用同一块显卡和同一随机种子执行以下命令。
+
+```bash
+cargo run --release --locked -- --width 320 --start 75 --end 186 --track-id 565246 --bench 2>tracking.log
+grep '^cell,' tracking.log > my-track.csv
+RETINA_TRACK=my-track.csv bash film/cut.sh output/Retina.mp4 my-cut.mp4
+```
+
+若换设备后该个体游出了拍摄范围，可将 `--track-id 565246` 换成 `--pick-x 890 --pick-y 719`，从第一帧起跟拍该点附近的一名非探索型个体。取样只读回 GPU 数据，不改动模拟状态。
+
 ## 许可和反馈
 
 源码以 [MIT](LICENSE) 发布。欢迎将实验条件、运行结果或改进通过 [Issues](https://github.com/LIghtJUNction/Retina/issues) 和 Pull Request 分享给上游。反馈跨设备差异时，请带上显卡、驱动、种子与出现分岔的时刻。
