@@ -1,0 +1,18 @@
+agents 2000000 field 2560x1440 warm 180 seed 1374531853 fps 30 frames [1140,1141) step 1 res 960x540 study 2
+at -120: 0.51s/interval  0.51s since launch
+state frame=0 moving=2000000 central_r340=193068 mean_energy=0.389439 hash64=9f4cc0ddf0ff07b3
+at 0: 1.25s/interval  1.76s since launch
+at 120: 0.87s/interval  2.63s since launch
+at 240: 1.15s/interval  3.78s since launch
+at 360: 1.14s/interval  4.92s since launch
+state frame=450 moving=2000000 central_r340=188758 mean_energy=0.378247 hash64=4afa499eb9a857c3
+at 480: 1.21s/interval  6.13s since launch
+state frame=570 moving=2000000 central_r340=188300 mean_energy=0.376774 hash64=01081a62285aec9a
+at 600: 0.91s/interval  7.04s since launch
+at 720: 1.13s/interval  8.17s since launch
+at 840: 1.13s/interval  9.30s since launch
+state frame=900 moving=2000000 central_r340=189152 mean_energy=0.377598 hash64=f935511ffca8d69d
+at 960: 1.18s/interval  10.48s since launch
+at 1080: 0.84s/interval  11.32s since launch
+state frame=1140 moving=2000000 central_r340=183489 mean_energy=0.379204 hash64=72303909810107f8
+output 1 frames, 12.122s total

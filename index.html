@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5eee1">
+<title>回望 · RETINA</title>
+<style>
+:root{color-scheme:light;--ink:#241910;--red:#8d2c16;--paper:#f5eee1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{margin:auto;width:min(1180px,96%,calc(163vh - 260px));min-width:min(96%,700px);padding:2.5vh 0 24px}
+header,nav,footer,.tray,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font:700 clamp(32px,4.7vw,58px)/1.2 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.04em}
+em{font:italic 400 .7em Georgia,serif;color:var(--red);letter-spacing:0}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:.28em}
+button,select{cursor:pointer;font:inherit;background:transparent;color:inherit;min-height:42px;padding:6px 15px;border:1px solid #7d6b5655;border-radius:4px}
+button:hover,select:hover{border-color:var(--red)}
+button[aria-pressed=true],#start{background:var(--red);color:var(--paper);border-color:var(--red)}
+button:disabled{opacity:.46;cursor:wait}
+figure{position:relative;margin:18px 0 14px;background:#eee2ce;box-shadow:0 0 0 1px #5e312729;overflow:hidden}
+canvas{width:100%;height:auto;display:block;aspect-ratio:16/9;touch-action:none;cursor:crosshair}
+#mask{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:3%;background:radial-gradient(ellipse at center,#faf5e8,#e6d6bb)}
+#mask[hidden]{display:none}
+#mask p{margin:.5em auto;max-width:38em}
+#mask strong{font:700 clamp(22px,3vw,40px)/1.3 "Noto Serif CJK SC",serif}
+#mask button{justify-self:center;margin:.7em auto 0}
+nav{padding-bottom:14px;border-bottom:1px solid #b7a38e99}
+footer{font-size:14px;color:#6d5543;margin-top:12px}
+aside{display:flex;gap:12px;align-items:center}
+output{font:15px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#status{color:var(--red)}
+details{max-width:720px;margin-top:14px;font-size:14px;color:#573f30}
+summary{cursor:pointer} p{margin:.6em 0}
+@media(max-width:690px){
+ main{width:94%;min-width:0}header,nav,.tray,.bar{gap:6px}
+ header a{font-size:14px}select,button{padding:6px 9px;font-size:15px}h1{font-size:30px}
+ #mask{font-size:13px}figure{margin:14px 0}footer{gap:4px 10px;align-items:baseline}
+ nav,footer{justify-content:space-between}.tray,.bar{flex:1 0 100%}.tray button,.bar button{flex:1}
+ aside{gap:8px}#mask button{margin-top:.1em}#mask strong{font-size:23px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>回望 <em>Retina</em></h1>
+<aside><select id="density" aria-label="个体数量"><option value="lite">50 万</option><option value="full">200 万</option></select>
+<a href="https://github.com/LIghtJUNction/Retina">GitHub ↗</a></aside>
+</header>
+<figure>
+<canvas width="768" height="432" aria-label="可交互的群体模拟，按住培养皿投喂"></canvas>
+<div id="mask"><strong id="heading">在分岔口，添一滴养分。</strong><p id="help">试试改变它们下一步走的路。</p><button id="start">开始模拟</button></div>
+</figure>
+<nav aria-label="操作">
+<div class="tray"><button id="feed" aria-pressed="true">投喂</button><button id="repel" aria-pressed="false">驱离</button><button id="stir">扰动</button></div>
+<div class="bar"><button id="view">看全景</button><button id="pause">暂停</button><button id="reset">重来</button></div>
+</nav>
+<footer><span id="status">按住画面投喂，拖动可沿途添加养分。</span><output id="clock">0.0 s</output></footer>
+<details><summary>它们怎么选路？</summary>
+<p>每个个体只比较前、左、右三处的食物、信息素、光照和拥挤程度。经过同一处的个体会消耗食物，也留下下一批可以闻到的痕迹。约 13 秒起，新的养分和光照从左向右替换原来的环境。</p>
+<p>培养皿在本机用 WebGPU 计算。50 万模式的网格为 1280 × 720，200 万模式使用影片的 2560 × 1440 网格。右上角可切换数量并重新播种。时间按模拟步数计算，帧率由设备决定。第 39 秒发生剪切扰动，此后仍可继续观察。</p>
+<p><label><input id="control" type="checkbox"> 保留初始养分和光照，重跑对照组</label></p>
+<p><a href="https://github.com/LIghtJUNction/Retina#readme">桌面版与完整源码</a>　<a href="https://github.com/LIghtJUNction/Retina/archive/refs/heads/main.zip">下载 ZIP</a></p>
+</details>
+</main>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回望 · 同种子对照</title>
+<style>
+:root{color-scheme:light;--ink:#251810;--wine:#883823;--muted:#75695c;--rule:#b8ac99}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1190px;padding:36px max(18px,4vw) 56px;color:var(--ink);background:#f5efe3;font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+header,.labels,.steps,.credit{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-top:2px solid;padding-top:16px;align-items:baseline}
+small,code,b,time{font:500 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+h1{font:500 clamp(27px,4.2vw,56px)/1.3 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.13em;margin:0}
+h1 small{letter-spacing:.25em;font-size:.31em}
+h2{font-size:16px;font-weight:500;margin:0}
+p{color:#5c5146;max-width:80ch;margin:10px 0 19px}
+time{color:var(--wine);font-weight:bold;font-size:14px}
+#plate{position:relative;aspect-ratio:16/9;width:100%;background:#e0d7c5;overflow:hidden;isolation:isolate;--at:50%;box-shadow:0 0 0 1px #1d110916}
+img{position:absolute;width:100%;height:100%;inset:0;display:block;user-select:none;pointer-events:none}
+#control{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+#line{position:absolute;top:0;bottom:0;width:2px;left:var(--at);background:#fff7e6;box-shadow:0 0 4px #24150894;transform:translateX(-50%)}
+#line span{position:absolute;bottom:10%;border:1px solid #fff8ea;background:#50241e;color:white;width:42px;height:42px;line-height:37px;letter-spacing:.09em;text-align:center;transform:translateX(calc(-50% + 1px));border-radius:50%;font-size:23px}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#plate:focus-within{outline:2px solid var(--wine);outline-offset:3px}
+.labels{margin:16px 0}
+.labels div:last-child{text-align:right;color:var(--wine)}
+strong{display:block;font:500 clamp(23px,3.2vw,38px)/1.23 Georgia,serif;font-variant-numeric:tabular-nums}
+button{background:none;border:0;border-bottom:1px solid #a89d8b;padding:6px 0;color:inherit;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--wine);color:var(--wine)}
+td,th{text-align:right;font-size:14px;font-variant-numeric:tabular-nums;padding:8px 6px;border-bottom:1px solid #3f1f131f}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{color:var(--wine);padding-right:0}
+th{font-weight:500;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+.more{display:grid;grid-template-columns:.9fr 1fr;gap:6%;margin-top:34px;border-top:1px solid var(--rule);padding-top:21px}
+.credit{padding-top:20px;color:var(--muted)}
+@media (max-width:700px){body{padding-top:20px;font-size:14px}.more{display:block;margin-top:25px}.steps{gap:8px}small,code,b,time{font-size:10px}td,th{font-size:13px}#line span{width:31px;height:31px;line-height:26px;font-size:17px}.labels{margin:13px 0}h2{font-size:15px}}
+</style></head>
+<body>
+<header><h1>回望 <small>RETINA</small></h1><time>38.00 s &nbsp; / &nbsp; 1140</time></header>
+<p>拖动分界线，比较同一批个体在两种培养条件下长出的路径。</p>
+<div id="plate">
+<img src="proof/signal.jpg" alt="更替营养和光照后，网络形成类似眼睛的结构">
+<img id="control" src="proof/no-signal.jpg" alt="初始供养条件下分散的红黑纤维网">
+<div id="line"><span>‹ ›</span></div>
+<input type="range" id="slider" min="0" max="100" step="0.1" value="50" aria-label="初始环境画面所占百分比">
+</div>
+<div class="labels"><div>保持初始环境<strong>183,489</strong></div><div>切换营养与光照<strong>709,062</strong></div></div>
+<div class="steps"><button data-value="100">仅看初始环境</button><button data-value="50">左右对照</button><button data-value="0">仅看成片环境</button></div>
+<div class="more"><div>
+<h2>中心区域有多少个体？</h2>
+<p>在 2560 × 1440 的模拟平面上，以 (1296, 680) 为圆心，统计半径 340 格以内的个体。两次运行均从种子 <code>0x51edb10d</code> 开始，镜头和初始状态相同。数字来自显卡回读的位置数据。</p>
+<p>两次运行都保留了局部探测、资源竞争和反应扩散。右图的营养源和光照沿弧形和环形分布。对照检验两种引导合起来的作用，无法单独区分每种因素的贡献。</p>
+</div>
+<div><table>
+<thead><tr><th>时间</th><th>保持初始环境</th><th>切换营养与光照</th></tr></thead>
+<tbody>
+<tr><td>0 s</td><td>193,068</td><td>193,068</td></tr>
+<tr><td>15 s</td><td>188,758</td><td>188,758</td></tr>
+<tr><td>19 s</td><td>188,300</td><td>209,371</td></tr>
+<tr><td>30 s</td><td>189,152</td><td>467,321</td></tr>
+<tr><td>38 s</td><td>183,489</td><td>709,062</td></tr>
+</tbody></table>
+<div class="credit"><small>2,000,000 CELLS</small><small>WGSL &nbsp; / &nbsp; VULKAN</small></div></div></div>
+<script>
+const plate=document.querySelector('#plate'), range=document.querySelector('#slider');
+function move(){plate.style.setProperty('--at',range.value+'%');document.querySelector('#line').hidden=+range.value===0||+range.value===100}
+range.oninput=move;
+for(const b of document.querySelectorAll('button')) b.onclick=()=>{range.value=b.dataset.value;move()};
+move();
+</script>
+</body></html>

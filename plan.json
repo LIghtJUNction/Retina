@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 40,
+    "audio": "required",
+    "codec": "h264",
+    "pixel_format": "yuv420p"
+  },
+  "shots": [
+    {
+      "id": "fork",
+      "start": 0,
+      "end": 6,
+      "purpose": "看清每一个体，知道线从哪里来",
+      "focal_subject": "红黑个体",
+      "camera_reason": "与分岔并行"
+    },
+    {
+      "id": "road",
+      "start": 6,
+      "end": 16,
+      "purpose": "建立熟悉的地方",
+      "focal_subject": "支路与空岛",
+      "camera_reason": "拉开观察主路再回到岔口"
+    },
+    {
+      "id": "exodus",
+      "start": 16,
+      "end": 22,
+      "purpose": "旧路停止供养，出现迁移",
+      "focal_subject": "细丝变浅，两股向右走",
+      "camera_reason": "在交会处等到分流"
+    },
+    {
+      "id": "regrow",
+      "start": 22,
+      "end": 27,
+      "purpose": "新生组织加密",
+      "focal_subject": "弧线与放射束",
+      "camera_reason": "沿新路贴近弧面"
+    },
+    {
+      "id": "iris",
+      "start": 27,
+      "end": 39,
+      "purpose": "被观察的对象回看观众",
+      "focal_subject": "眼睛和亮孔",
+      "camera_reason": "沿同一平面退至全貌"
+    },
+    {
+      "id": "break",
+      "start": 39,
+      "end": 40,
+      "purpose": "环境扰动，结构松开",
+      "focal_subject": "成束的眼睑与瞳孔",
+      "camera_reason": "保持比例看清解体"
+    }
+  ],
+  "events": [
+    {
+      "id": "in",
+      "at": 0,
+      "kind": "motion"
+    },
+    {
+      "id": "shift",
+      "at": 17.13,
+      "kind": "motion"
+    },
+    {
+      "id": "rest",
+      "at": 32.22,
+      "kind": "motion"
+    },
+    {
+      "id": "tear",
+      "at": 39,
+      "kind": "motion"
+    }
+  ],
+  "sound_cues": [
+    {
+      "id": "grit",
+      "event": "in",
+      "duration": 0.49,
+      "offset": 0.018
+    },
+    {
+      "id": "paper",
+      "event": "shift",
+      "duration": 1.49
+    },
+    {
+      "id": "press",
+      "event": "rest",
+      "duration": 0.51
+    },
+    {
+      "id": "rupture",
+      "event": "tear",
+      "duration": 0.51,
+      "offset": 0.019
+    }
+  ],
+  "text": []
+}

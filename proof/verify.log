@@ -1,0 +1,22 @@
+    Finished `release` profile [optimized] target(s) in 0.06s
+AdapterInfo { name: "NVIDIA GeForce RTX 4060 Laptop GPU", vendor: 4318, device: 10400, device_type: DiscreteGpu, device_pci_bus_id: "0000:01:00.0", driver: "NVIDIA", driver_info: "620.85.02", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: Some(false), limit_bucket: None }
+agents 2000000 field 2560x1440 warm 180 seed 1374531853 fps 30 frames [0,1200) step 60 res 960x540 study 0
+at -120: 0.51s/interval  0.51s since launch
+state frame=0 moving=2000000 central_r340=193068 mean_energy=0.389439 hash64=9f4cc0ddf0ff07b3
+at 0: 1.24s/interval  1.75s since launch
+at 120: 1.09s/interval  2.84s since launch
+at 240: 1.08s/interval  3.92s since launch
+at 360: 1.07s/interval  5.00s since launch
+state frame=450 moving=2000000 central_r340=188758 mean_energy=0.368525 hash64=19c81f33a7fa31f5
+at 480: 1.14s/interval  6.13s since launch
+state frame=570 moving=2000000 central_r340=209371 mean_energy=0.291061 hash64=88ae82271aba9035
+at 600: 1.12s/interval  7.25s since launch
+at 720: 0.98s/interval  8.23s since launch
+at 840: 0.90s/interval  9.13s since launch
+state frame=900 moving=2000000 central_r340=467321 mean_energy=0.223008 hash64=2cb2e6b5f9f1f310
+at 960: 0.90s/interval  10.03s since launch
+at 1080: 0.77s/interval  10.80s since launch
+state frame=1140 moving=2000000 central_r340=709062 mean_energy=0.240115 hash64=4ab8d3dd75cefff6
+state frame=1199 moving=2000000 central_r340=686228 mean_energy=0.283643 hash64=525669048407af98
+output 20 frames, 11.691s total
+PASS 6/6 · all agent-state digests match the film run.

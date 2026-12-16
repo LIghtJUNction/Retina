@@ -1,0 +1,15 @@
+/target/
+/retina
+/output/
+/output.*/
+/qa/
+/culture.wav
+/fault.wav
+/stems/
+/proof/*.jpg
+/proof/delivery.json
+__pycache__/
+.ruff_cache/
+.venv/
+.env
+/comparison.html

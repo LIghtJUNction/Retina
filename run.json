@@ -1,0 +1,128 @@
+{
+  "title": "回望 / RETINA",
+  "release": 1,
+  "seed_u32": 1374531853,
+  "seed_hex": "0x51edb10d",
+  "agents": 2000000,
+  "dispatch_workgroup_agents": 256,
+  "dispatch_workgroup_field": [
+    16,
+    16
+  ],
+  "agent_bytes": 32,
+  "simulation_grid": [
+    2560,
+    1440
+  ],
+  "warmup_steps": 180,
+  "steps_per_second": 30,
+  "duration_seconds": 40,
+  "visible_steps": 1200,
+  "frames": [
+    0,
+    1199
+  ],
+  "tick_offset": 180,
+  "driver": {
+    "hardware": "GeForce RTX 4060 Laptop GPU",
+    "driver": "620.85.02",
+    "backend": "Vulkan",
+    "wgpu": "30.0.1",
+    "rust": "1.100.0"
+  },
+  "medium": {
+    "initial": "seeded warped scalar noise and nutrient islands",
+    "replacement": "warped arcuate sources, circular well, anisotropic ring, local light potential",
+    "timing": "smoothstep(t0, t0 + 1.98, t)",
+    "t0_s": "12.85 + 0.00435*x + 0.48*sin(0.007*y)",
+    "shear_s": [
+      39,
+      39.15
+    ],
+    "control": "--study 2"
+  },
+  "state": {
+    "agent": [
+      "x",
+      "y",
+      "vx",
+      "vy",
+      "fuel",
+      "recall",
+      "turn",
+      "receptor"
+    ],
+    "cell_arrays": [
+      "pheromone A",
+      "pheromone B",
+      "food",
+      "tissue",
+      "U",
+      "V",
+      "oxidized fraction",
+      "recent traffic",
+      "thin pheromone",
+      "thin tissue"
+    ],
+    "local_receptors": "forward / left / right, sample distances in grid units",
+    "scout_fraction": "65/256 by id hash",
+    "iron_fraction": "46/256 independently by id hash for competing main trails",
+    "range_formula": "non-scout 4.7 + 17.3*r^2 + 4*change*(1-fuel) + 4*famine, scout 5 + 22*r",
+    "recall_ema": 0.034,
+    "turn_ema": 0.77,
+    "fuel_smoothing": 0.044
+  },
+  "integrator": {
+    "step": 1,
+    "stencil": "4-neighbor Laplacian with clamped edge",
+    "U_diffusion": 0.17,
+    "V_diffusion": 0.079,
+    "feed": "0.028 + 0.014*food",
+    "kill": "0.059 + 0.005*(1-food)",
+    "pheromone_diffusion": 0.087,
+    "evaporation": "0.083 + 0.102*famine + 0.276*collapse + 0.49*change*(1-change)",
+    "nutrient_diffusion": 0.095,
+    "food_relaxation": 0.115,
+    "food_competition": 0.043,
+    "tissue_diffusion": 0.014,
+    "thin_diffusion": 0.064,
+    "thin_tissue_diffusion": 0.007
+  },
+  "camera_width_nodes": [
+    214,
+    1160,
+    455,
+    2550
+  ],
+  "composition": "16:9, no text",
+  "audio": {
+    "source": "procedural foley",
+    "seed": 1374531853,
+    "channels": 2,
+    "sample_rate": 48000,
+    "samples_per_channel": 1920000,
+    "integrated_lufs": -19.5,
+    "max_true_peak_dbfs": -3.9,
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pcm_sha256": "85e2d52f53c94da15cb2088b11c5f8c07665e59f573067898f9e3c43b7437636"
+  },
+  "evidence": {
+    "observation_disk": [
+      1296,
+      680,
+      340
+    ],
+    "frame_indices": [
+      0,
+      450,
+      570,
+      900,
+      1140,
+      1199
+    ],
+    "fnv": "FNV-1a variant with LE 64 bit word input, not bytewise",
+    "shader_sha256": "f727c366284687a3606aa98e75c1527a6c1679acac50cb7ea81566c3638d1798",
+    "film_shader_sha256": "3e8f7a037d0475ff17688438fafac8ab125cda94508608063b931422dc24c591"
+  }
+}
